@@ -1,0 +1,17 @@
+मोबाइल से APK बनाने का शॉर्टकट (GitHub Actions)
+
+1. GitHub पर मुफ्त अकाउंट बनाएं/साइन इन करें: https://github.com
+2. New repository बनाएं। Public या Private चुन सकते हैं।
+3. इस ZIP को extract करें और प्रोजेक्ट की सभी फाइलें/फ़ोल्डर repository में upload करें। ध्यान दें: .github फ़ोल्डर भी upload होना चाहिए।
+4. GitHub repository में Actions टैब खोलें।
+5. "Build Shree Oil Mill APK" workflow चुनें।
+6. Run workflow दबाएं।
+7. Build पूरा होने पर workflow run के नीचे Artifacts में "Shree-Oil-Mill-debug-apk" ZIP डाउनलोड करें।
+8. Artifacts ZIP extract करें; app-debug.apk मिलेगी। Android में install करने से पहले डाउनलोड की सुरक्षा जाँचें।
+
+जरूरी:
+- यह GitHub की cloud build सुविधा इस्तेमाल करता है; APK तत्काल/इस चैट में compile नहीं हुई है।
+- Debug APK परीक्षण के लिए है, Play Store release के लिए signed release build अलग से चाहिए।
+- ऐप के अंदर दिया गया Admin केवल उसी डिवाइस पर कीमतें सेव करता है; server-based admin/order database नहीं है।
+- UPI लिंक भुगतान शुरू करने का प्रयास करता है; यह भुगतान gateway/verification नहीं है।
+- GitHub पर निजी जानकारी वाले प्रोजेक्ट को Private repository रखें। ZIP में व्यवसाय का WhatsApp नंबर और UPI ID हैं।
