@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#173d2b">
+<title>Shree Oil Mill</title>
+<style>
+:root{--green:#173d2b;--green2:#24583d;--gold:#e5a928;--cream:#fff9ed;--ink:#1f2a22;--muted:#6c766e}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:#f7f7f2;color:var(--ink)}
+header{background:linear-gradient(120deg,#173d2b,#2e6946);color:white;padding:22px 18px 28px;border-radius:0 0 26px 26px}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:980px;margin:auto}.brand{display:flex;gap:11px;align-items:center}.logo{width:46px;height:46px;border-radius:15px;background:#f4c34f;color:#173d2b;display:grid;place-items:center;font-size:25px;font-weight:900}
+h1{font-size:21px;margin:0}.tag{font-size:12px;color:#dce9dd}.admin{background:#ffffff20;color:white;border:1px solid #ffffff55;border-radius:20px;padding:9px 13px}
+.hero{max-width:980px;margin:24px auto 0;display:flex;gap:18px;align-items:center;justify-content:space-between}.hero h2{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0 0 8px}.hero p{margin:0;color:#e6eee6}.hero-art{font-size:70px;filter:drop-shadow(0 8px 10px #0003)}
+main{max-width:980px;margin:22px auto;padding:0 16px 40px}.section-title{display:flex;justify-content:space-between;align-items:end;margin:22px 0 12px}.section-title h3{margin:0;font-size:20px}.section-title small{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tab{border:1px solid #d8dfd6;background:white;border-radius:20px;padding:9px 14px;color:var(--green)}.tab.active{background:var(--green);color:white}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:13px}.card{background:white;border:1px solid #e7e9e1;border-radius:18px;padding:15px;box-shadow:0 5px 18px #142b1710}.bottle{height:118px;border-radius:14px;background:linear-gradient(140deg,#fff3c8,#f8d978);display:grid;place-items:center;font-size:54px;margin-bottom:12px}.card h4{margin:0 0 4px;font-size:17px}.desc{font-size:12px;color:var(--muted);margin-bottom:12px}.sizes{display:flex;gap:6px;flex-wrap:wrap}.size{border:1px solid #d9dfd7;background:#fff;border-radius:10px;padding:7px 9px;font-size:12px}.size.selected{border-color:var(--green);background:#eaf2e9;color:var(--green);font-weight:700}.buyrow{display:flex;justify-content:space-between;align-items:center;margin-top:13px}.price{font-weight:800;color:var(--green)}.add{border:0;background:var(--gold);color:#2d2818;font-weight:800;border-radius:11px;padding:9px 13px}
+.cart{position:sticky;bottom:10px;margin-top:22px;background:var(--green);color:white;border-radius:17px;padding:13px 15px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 8px 25px #122c1c44}.cart button{background:var(--gold);border:0;border-radius:11px;padding:10px 14px;font-weight:800}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+.modal{display:none;position:fixed;inset:0;background:#0008;z-index:5;padding:14px;overflow:auto}.panel{background:white;max-width:520px;margin:5vh auto;border-radius:20px;padding:20px}.panel h3{margin-top:0}.field{display:block;width:100%;padding:11px;border:1px solid #d9dfd7;border-radius:10px;margin:6px 0 12px;font:inherit}.actions{display:flex;gap:8px;flex-wrap:wrap}.primary{background:var(--green);color:white;border:0;border-radius:11px;padding:11px 14px}.secondary{background:#edf1eb;border:0;border-radius:11px;padding:11px 14px}
+.note{font-size:12px;color:var(--muted);line-height:1.5}.line{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #eee}
+.poster-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}.poster-card{background:white;border:1px solid #e7e9e1;border-radius:15px;overflow:hidden;box-shadow:0 4px 14px #142b1710}.poster-card img{width:100%;display:block;aspect-ratio:2/3;object-fit:cover;background:#f4f1e6}.poster-info{padding:10px}.poster-info b{display:block;font-size:14px;margin-bottom:8px}.poster-actions{display:flex;gap:6px}.poster-actions button{flex:1;border:0;border-radius:9px;padding:8px 5px;font-size:12px;font-weight:700;background:#edf3eb;color:var(--green)}.poster-actions button:first-child{background:var(--green);color:white}.gallery-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.poster-preview{width:100%;max-height:75vh;object-fit:contain;background:#f4f1e6;border-radius:12px}.admin-poster-list{max-height:190px;overflow:auto}.admin-poster-row{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid #eee;font-size:13px}
+</style></head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">श्री</div><div><h1>Shree Oil Mill</h1><div class="tag">Gwalior, Madhya Pradesh</div></div></div><button class="admin" onclick="openAdmin()">Admin</button></div>
+<div class="hero"><div><h2>घर तक शुद्ध<br>सरसों का तेल</h2><p>कच्ची घानी और एक्सपेलर सरसों तेल · Gwalior, Madhya Pradesh</p></div><div class="hero-art">🌻</div></div></header>
+<main>
+<div class="section-title"><h3>हमारे उत्पाद</h3><small>अपना तेल और पैक चुनें</small></div>
+<div class="tabs"><button class="tab active" onclick="setType('cold',this)">कच्ची घानी</button><button class="tab" onclick="setType('expeller',this)">एक्सपेलर</button></div>
+<div class="grid" id="products"></div>
+<div class="section-title gallery-head"><div><h3>पोस्टर एवं ऑफर गैलरी</h3><small>Shree Oil Mill के 10 प्रमोशनल पोस्टर</small></div><small>देखें · शेयर करें</small></div>
+<div class="poster-grid" id="posterGallery"></div>
+<div class="cart"><div><b>आपका कार्ट</b><div id="cartSummary" style="font-size:12px">0 आइटम</div></div><button onclick="openCheckout()">ऑर्डर करें →</button></div>
+<section class="card" style="margin-top:18px;text-align:center"><h3 style="margin:0 0 8px">Shree Oil Mill · संपर्क करें</h3><p style="margin:4px 0">📍 Gwalior, Madhya Pradesh</p><p style="margin:4px 0;font-weight:800">☎ 9425335036</p><p style="margin:4px 0">घर तक शुद्ध सरसों का तेल</p><a class="primary" style="display:inline-block;text-decoration:none;margin-top:8px" href="https://wa.me/919425335036?text=Namaste%20Shree%20Oil%20Mill%2C%20mujhe%20sarson%20tel%20ki%20jaankari%20chahiye" target="_blank">WhatsApp पर संपर्क करें</a></section>
+</main><footer>Shree Oil Mill · Gwalior, Madhya Pradesh<br>ऑर्डर WhatsApp पर भेजें<br>संपर्क: 9425335036</footer>
+
+<div class="modal" id="checkout"><div class="panel"><h3>ऑर्डर विवरण</h3><div id="cartLines"></div><label>आपका नाम<input class="field" id="custName" placeholder="पूरा नाम"></label><label>मोबाइल नंबर<input class="field" id="custPhone" inputmode="tel" placeholder="मोबाइल नंबर"></label><label>डिलीवरी का पता<textarea class="field" id="custAddress" rows="3" placeholder="पूरा पता, पिन कोड"></textarea></label><label>भुगतान का तरीका<select class="field" id="payment"><option value="COD">Cash on Delivery</option><option value="UPI">UPI Online Payment</option></select></label><div class="actions"><button class="primary" onclick="sendOrder()">WhatsApp पर ऑर्डर भेजें</button><button class="secondary" onclick="closeModal('checkout')">बंद करें</button></div><p class="note">UPI चुनने पर भुगतान ऐप खुलेगा। भुगतान करने से पहले राशि और प्राप्तकर्ता का नाम जाँचें। अभी कीमतें नमूना हैं; Admin में बदलें।</p></div></div>
+<div class="modal" id="posterView"><div class="panel"><h3 id="posterViewTitle">पोस्टर</h3><img id="posterViewImage" class="poster-preview" alt="Shree Oil Mill poster"><div class="actions" style="margin-top:12px"><button class="primary" onclick="sharePoster(currentPosterTitle)">शेयर करें</button><button class="secondary" onclick="closeModal('posterView')">बंद करें</button></div></div></div>
+<div class="modal" id="adminModal"><div class="panel"><h3>Admin · कीमतें और पोस्टर</h3><p class="note">यह शुरुआती डेमो है। कीमतें और जोड़े गए पोस्टर इसी फोन/ब्राउज़र में सेव होंगे; सुरक्षित ऑनलाइन Admin Panel नहीं है।</p><div id="priceEditor"></div><div class="actions"><button class="primary" onclick="savePrices()">कीमतें सेव करें</button></div><hr><h4>नया पोस्टर जोड़ें</h4><label>पोस्टर का नाम<input class="field" id="newPosterTitle" placeholder="जैसे मकर संक्रांति ऑफर"></label><label>पोस्टर इमेज का URL<input class="field" id="newPosterUrl" placeholder="https://...jpg"></label><div class="actions"><button class="primary" onclick="addCustomPoster()">पोस्टर जोड़ें</button></div><h4>मेरे जोड़े हुए पोस्टर</h4><div class="admin-poster-list" id="customPosterList"></div><div class="actions" style="margin-top:12px"><button class="secondary" onclick="closeModal('adminModal')">बंद करें</button></div></div></div>
+<script>
+const WHATSAPP='919425335036', UPI='9425335036@pthdfc';
+const sizes=[1,5,15], types={cold:'कच्ची घानी',expeller:'एक्सपेलर'};
+let current='cold', cart=[], prices=JSON.parse(localStorage.getItem('som_prices')||'{}');
+function key(t,s){return t+'_'+s}
+function price(t,s){return Number(prices[key(t,s)]||0)}
+function setType(t,el){current=t;document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));el.classList.add('active');render()}
+function render(){document.getElementById('products').innerHTML=sizes.map(s=>`<article class="card"><div class="bottle">🫙</div><h4>${types[current]} सरसों तेल</h4><div class="desc">पैक साइज: ${s} लीटर</div><div class="sizes">${sizes.map(n=>`<button class="size ${n===s?'selected':''}" onclick="chooseSize(${n})">${n} L</button>`).join('')}</div><div class="buyrow"><span class="price">${price(current,s)?'₹'+price(current,s):'कीमत तय करें'}</span><button class="add" onclick="add('${current}',${s})">कार्ट में जोड़ें</button></div></article>`).join('');updateCart()}
+let selectedSize=1;
+function chooseSize(s){selectedSize=s;render()}
+function add(t,s){cart.push({t,s});updateCart()}
+function updateCart(){document.getElementById('cartSummary').textContent=cart.length+' पैक · '+cart.map(x=>types[x.t]+' '+x.s+'L').join(', ')}
+function openCheckout(){if(!cart.length){alert('पहले उत्पाद कार्ट में जोड़ें।');return}document.getElementById('cartLines').innerHTML=cart.map((x,i)=>`<div class="line"><span>${types[x.t]} · ${x.s} लीटर</span><b>${price(x.t,x.s)?'₹'+price(x.t,x.s):'कीमत पूछें'}</b></div>`).join('');document.getElementById('checkout').style.display='block'}
+function closeModal(id){document.getElementById(id).style.display='none'}
+function sendOrder(){let name=custName.value.trim(),phone=custPhone.value.trim(),address=custAddress.value.trim();if(!name||!phone||!address){alert('कृपया नाम, मोबाइल और पता भरें।');return}
+let total=cart.reduce((a,x)=>a+price(x.t,x.s),0), method=payment.value;
+let lines=cart.map(x=>`${types[x.t]} सरसों तेल - ${x.s} लीटर - ${price(x.t,x.s)?'₹'+price(x.t,x.s):'कीमत की पुष्टि आवश्यक'}`).join('%0A');
+let msg=`नमस्ते Shree Oil Mill,%0Aमेरा ऑर्डर:%0A${lines}%0Aग्राहक: ${encodeURIComponent(name)}%0Aमोबाइल: ${encodeURIComponent(phone)}%0Aपता: ${encodeURIComponent(address)}%0Aभुगतान: ${method}${total?'%0Aकुल: ₹'+total:''}`;
+if(method==='UPI'&&total>0){location.href=`upi://pay?pa=${encodeURIComponent(UPI)}&pn=${encodeURIComponent('Shree Oil Mill')}&am=${total}&cu=INR`}
+window.open(`https://wa.me/${WHATSAPP}?text=${msg}`,'_blank')}
+function openAdmin(){document.getElementById('priceEditor').innerHTML=Object.entries(types).map(([t,label])=>`<h4>${label}</h4>`+sizes.map(s=>`<label>${s} लीटर कीमत (₹)<input class="field" type="number" min="0" id="${key(t,s)}" value="${price(t,s)||''}" placeholder="कीमत दर्ज करें"></label>`).join('')).join('');document.getElementById('adminModal').style.display='block'}
+function savePrices(){Object.keys(types).forEach(t=>sizes.forEach(s=>prices[key(t,s)]=Number(document.getElementById(key(t,s)).value||0)));localStorage.setItem('som_prices',JSON.stringify(prices));closeModal('adminModal');render()}
+const builtInPosters=[
+ ['ब्रांड परिचय','posters/01-brand.jpg'],['मोबाइल ऐप','posters/02-mobile-app.jpg'],['हमारे उत्पाद','posters/03-products.jpg'],['दीपावली शुभकामनाएँ','posters/04-diwali.jpg'],['परिवार के लिए','posters/05-family.jpg'],['किसान सम्मान','posters/06-farmers.jpg'],['WhatsApp ऑर्डर','posters/07-whatsapp.jpg'],['गुणवत्ता संदेश','posters/08-quality.jpg'],['स्पेशल ऑफर','posters/09-special-offer.jpg'],['बल्क ऑर्डर','posters/10-bulk-order.jpg']
+];
+let customPosters=JSON.parse(localStorage.getItem('som_custom_posters')||'[]');
+let currentPosterTitle='Shree Oil Mill';
+function allPosters(){return builtInPosters.map((p,i)=>({title:p[0],src:p[1],id:'built-'+i,builtin:true})).concat(customPosters)}
+function renderGallery(){const root=document.getElementById('posterGallery');if(!root)return;root.innerHTML=allPosters().map(p=>`<article class="poster-card"><img src="${p.src}" alt="${p.title}" loading="lazy"><div class="poster-info"><b>${p.title}</b><div class="poster-actions"><button onclick="viewPoster('${p.id}')">देखें</button><button onclick="sharePoster('${p.title.replace(/'/g, '')}')">शेयर</button></div></div></article>`).join('')}
+function viewPoster(id){const p=allPosters().find(x=>x.id===id);if(!p)return;currentPosterTitle=p.title;document.getElementById('posterViewTitle').textContent=p.title;document.getElementById('posterViewImage').src=p.src;document.getElementById('posterView').style.display='block'}
+function sharePoster(title){const text=`${title} – Shree Oil Mill | शुद्धता का भरोसा | संपर्क: 9425335036`;const url=`https://wa.me/?text=${encodeURIComponent(text)}`;window.open(url,'_blank')}
+function addCustomPoster(){const title=document.getElementById('newPosterTitle').value.trim(),src=document.getElementById('newPosterUrl').value.trim();if(!title||!/^https?:\/\//i.test(src)){alert('पोस्टर का नाम और सही http/https इमेज URL भरें।');return}customPosters.push({id:'custom-'+Date.now(),title,src,builtin:false});localStorage.setItem('som_custom_posters',JSON.stringify(customPosters));document.getElementById('newPosterTitle').value='';document.getElementById('newPosterUrl').value='';renderGallery();renderCustomPosterList()}
+function renderCustomPosterList(){const root=document.getElementById('customPosterList');if(!root)return;root.innerHTML=customPosters.length?customPosters.map(p=>`<div class="admin-poster-row"><span>${p.title}</span><button class="secondary" onclick="deleteCustomPoster('${p.id}')">हटाएँ</button></div>`).join(''):'अभी कोई अतिरिक्त पोस्टर नहीं है।'}
+function deleteCustomPoster(id){customPosters=customPosters.filter(p=>p.id!==id);localStorage.setItem('som_custom_posters',JSON.stringify(customPosters));renderGallery();renderCustomPosterList()}
+const oldOpenAdmin=openAdmin;
+openAdmin=function(){oldOpenAdmin();renderCustomPosterList()};
+render();renderGallery();
+</script></body></html>
